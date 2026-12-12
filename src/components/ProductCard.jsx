@@ -35,12 +35,10 @@ function ProductCard({ product }) {
 
   const handleAddToCart = (event) => {
     event.stopPropagation()
-
     addToCart(product)
     alert('Product added to cart!')
   }
 
-  // Buy Now: add product and go directly to checkout
   const handleBuyNow = (event) => {
     event.stopPropagation()
 
@@ -50,29 +48,23 @@ function ProductCard({ product }) {
     navigate('/checkout')
   }
 
-  const handleCardKeyDown = (event) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault()
-      openProductDetails()
-    }
-  }
-
   return (
-    <div
+    <article
       className="product-card"
       onClick={openProductDetails}
-      onKeyDown={handleCardKeyDown}
       role="link"
       tabIndex={0}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter') openProductDetails()
+      }}
       aria-label={`View details for ${product.title}`}
     >
-
       <div className="product-image-container">
-
         <img
           src={product.thumbnail}
           alt={product.title}
           className="product-image"
+          loading="lazy"
         />
 
         <span className="product-discount-badge">
@@ -83,14 +75,13 @@ function ProductCard({ product }) {
           className={`product-heart ${saved ? 'active' : ''}`}
           onClick={handleShortlist}
           aria-label={saved ? 'Remove from wishlist' : 'Add to wishlist'}
+          aria-pressed={saved}
         >
           {saved ? '♥' : '♡'}
         </button>
-
       </div>
 
       <div className="product-info">
-
         <span className="product-category">
           {product.category.replace(/-/g, ' ')}
         </span>
@@ -102,11 +93,10 @@ function ProductCard({ product }) {
         </p>
 
         <div className="rating">
-          ⭐ {product.rating} / 5
+          <span>★</span> {product.rating} / 5
         </div>
 
         <div className="product-price-section">
-
           <span className="price">
             ${product.price.toFixed(2)}
           </span>
@@ -114,17 +104,15 @@ function ProductCard({ product }) {
           <span className="original-price">
             ${originalPrice.toFixed(2)}
           </span>
-
         </div>
 
         <p className={`stock ${product.stock > 0 ? 'in-stock' : 'out-stock'}`}>
           {product.stock > 0
-            ? `In Stock (${product.stock})`
+            ? `✓ In Stock (${product.stock})`
             : 'Out of Stock'}
         </p>
 
         <div className="product-card-actions">
-
           <button
             className="add-cart-button"
             onClick={handleAddToCart}
@@ -138,13 +126,11 @@ function ProductCard({ product }) {
             onClick={handleBuyNow}
             disabled={product.stock <= 0}
           >
-            Buy Now
+            Buy Now →
           </button>
-
         </div>
-
       </div>
-    </div>
+    </article>
   )
 }
 
