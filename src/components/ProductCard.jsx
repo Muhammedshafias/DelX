@@ -40,6 +40,16 @@ function ProductCard({ product }) {
     alert('Product added to cart!')
   }
 
+  // Buy Now: add product and go directly to checkout
+  const handleBuyNow = (event) => {
+    event.stopPropagation()
+
+    if (product.stock <= 0) return
+
+    addToCart(product)
+    navigate('/checkout')
+  }
+
   const handleCardKeyDown = (event) => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault()
@@ -113,13 +123,25 @@ function ProductCard({ product }) {
             : 'Out of Stock'}
         </p>
 
-        <button
-          className="add-cart-button"
-          onClick={handleAddToCart}
-          disabled={product.stock <= 0}
-        >
-          🛒 Add to Cart
-        </button>
+        <div className="product-card-actions">
+
+          <button
+            className="add-cart-button"
+            onClick={handleAddToCart}
+            disabled={product.stock <= 0}
+          >
+            🛒 Add to Cart
+          </button>
+
+          <button
+            className="buy-now-button"
+            onClick={handleBuyNow}
+            disabled={product.stock <= 0}
+          >
+            Buy Now
+          </button>
+
+        </div>
 
       </div>
     </div>

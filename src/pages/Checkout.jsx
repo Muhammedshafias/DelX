@@ -21,26 +21,31 @@ function Checkout() {
   const [orderNumber, setOrderNumber] = useState('')
   const [placedOrder, setPlacedOrder] = useState(null)
 
+  // Handle delivery form changes
   const handleChange = (event) => {
-    setFormData({
-      ...formData,
-      [event.target.name]: event.target.value
-    })
+    const { name, value } = event.target
+
+    setFormData((previous) => ({
+      ...previous,
+      [name]: value
+    }))
   }
 
-  // Place order and save it in LocalStorage
+  // Place order
   const handleSubmit = (event) => {
     event.preventDefault()
 
-    if (cart.length === 0) return
+    if (cart.length === 0) {
+      alert('Your cart is empty!')
+      return
+    }
 
     const generatedOrderNumber =
       'DELX' + Date.now().toString().slice(-8)
 
-    // Create order details
+    // Create order information
     const newOrder = {
       orderId: generatedOrderNumber,
-
       createdAt: new Date().toISOString(),
 
       customer: {
@@ -51,14 +56,10 @@ function Checkout() {
         ...product
       })),
 
-      paymentMethod: paymentMethod,
-
+      paymentMethod,
       subtotal: cartTotal,
-
       shipping: 0,
-
       total: cartTotal,
-
       status: 'Pending'
     }
 
@@ -67,6 +68,7 @@ function Checkout() {
 
     try {
       const savedOrders = localStorage.getItem('delx-orders')
+
       existingOrders = savedOrders
         ? JSON.parse(savedOrders)
         : []
@@ -76,13 +78,14 @@ function Checkout() {
       }
     } catch (error) {
       console.error('Could not read saved orders:', error)
-      existingOrders = []
+      alert('Unable to read previous orders. Please try again.')
+      return
     }
 
-    // Save the new order
-    existingOrders.push(newOrder)
-
+    // Save order before clearing cart
     try {
+      existingOrders.push(newOrder)
+
       localStorage.setItem(
         'delx-orders',
         JSON.stringify(existingOrders)
@@ -93,13 +96,19 @@ function Checkout() {
       return
     }
 
-    // Update success screen
+    // Update confirmation screen
     setOrderNumber(generatedOrderNumber)
     setPlacedOrder(newOrder)
     setOrderPlaced(true)
 
-    // Clear shopping cart after successful save
-    clearCart()
+    // Clear cart only after successful order save
+    try {
+      clearCart()
+    } catch (error) {
+      console.error('Could not clear cart:', error)
+      localStorage.setItem('delx-cart', JSON.stringify([]))
+      alert('Your order was saved, but please refresh the cart.')
+    }
   }
 
   // Empty cart screen
@@ -107,7 +116,10 @@ function Checkout() {
     return (
       <div className="checkout-empty">
         <h2>Your cart is empty!</h2>
-        <p>Add products before proceeding to checkout.</p>
+
+        <p>
+          Add products before proceeding to checkout.
+        </p>
 
         <Link to="/" className="details-button">
           Explore Products
@@ -129,7 +141,8 @@ function Checkout() {
         <h3>Order ID: {orderNumber}</h3>
 
         <p>
-          Payment method: {placedOrder.paymentMethod.toUpperCase()}
+          Payment method:{' '}
+          {placedOrder.paymentMethod.toUpperCase()}
         </p>
 
         <p>
@@ -155,12 +168,16 @@ function Checkout() {
 
       <div className="checkout-heading">
         <h1>Checkout</h1>
+
         <p>
           Complete your delivery information and review your order.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="checkout-layout">
+      <form
+        onSubmit={handleSubmit}
+        className="checkout-layout"
+      >
 
         {/* Delivery Information */}
         <section className="checkout-section">
@@ -256,14 +273,19 @@ function Checkout() {
 
             <h2>Choose Payment Method</h2>
 
-            <label className={`payment-option ${paymentMethod === 'cod' ? 'selected' : ''}`}>
-
+            <label
+              className={`payment-option ${
+                paymentMethod === 'cod' ? 'selected' : ''
+              }`}
+            >
               <input
                 type="radio"
                 name="payment"
                 value="cod"
                 checked={paymentMethod === 'cod'}
-                onChange={(e) => setPaymentMethod(e.target.value)}
+                onChange={(event) =>
+                  setPaymentMethod(event.target.value)
+                }
               />
 
               <span className="payment-icon">💵</span>
@@ -274,17 +296,21 @@ function Checkout() {
               </span>
 
               <span className="payment-tag">Available</span>
-
             </label>
 
-            <label className={`payment-option ${paymentMethod === 'upi' ? 'selected' : ''}`}>
-
+            <label
+              className={`payment-option ${
+                paymentMethod === 'upi' ? 'selected' : ''
+              }`}
+            >
               <input
                 type="radio"
                 name="payment"
                 value="upi"
                 checked={paymentMethod === 'upi'}
-                onChange={(e) => setPaymentMethod(e.target.value)}
+                onChange={(event) =>
+                  setPaymentMethod(event.target.value)
+                }
               />
 
               <span className="payment-icon">📱</span>
@@ -295,17 +321,21 @@ function Checkout() {
               </span>
 
               <span className="payment-tag demo-tag">Demo</span>
-
             </label>
 
-            <label className={`payment-option ${paymentMethod === 'card' ? 'selected' : ''}`}>
-
+            <label
+              className={`payment-option ${
+                paymentMethod === 'card' ? 'selected' : ''
+              }`}
+            >
               <input
                 type="radio"
                 name="payment"
                 value="card"
                 checked={paymentMethod === 'card'}
-                onChange={(e) => setPaymentMethod(e.target.value)}
+                onChange={(event) =>
+                  setPaymentMethod(event.target.value)
+                }
               />
 
               <span className="payment-icon">💳</span>
@@ -316,7 +346,6 @@ function Checkout() {
               </span>
 
               <span className="payment-tag demo-tag">Demo</span>
-
             </label>
 
             {paymentMethod !== 'cod' && (
@@ -335,8 +364,10 @@ function Checkout() {
           <h2>Order Review</h2>
 
           {cart.map((product) => (
-            <div className="checkout-product" key={product.id}>
-
+            <div
+              className="checkout-product"
+              key={product.id}
+            >
               <img
                 src={product.thumbnail}
                 alt={product.title}
@@ -351,7 +382,6 @@ function Checkout() {
                   ${(product.price * product.quantity).toFixed(2)}
                 </strong>
               </div>
-
             </div>
           ))}
 
@@ -370,7 +400,10 @@ function Checkout() {
             <strong>${cartTotal.toFixed(2)}</strong>
           </div>
 
-          <button type="submit" className="place-order-button">
+          <button
+            type="submit"
+            className="place-order-button"
+          >
             Place Demo Order
           </button>
 

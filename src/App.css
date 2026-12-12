@@ -5819,3 +5819,40 @@ a.profile-button {
   }
 }
 
+
+.product-card-actions {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.product-card-actions button {
+  flex: 1;
+  min-width: 0;
+}
+
+.buy-now-button {
+  background: #222;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.buy-now-button:hover {
+  background: #444;
+}
+
+.buy-now-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.product-card-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

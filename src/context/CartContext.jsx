@@ -58,6 +58,11 @@ export function CartProvider({ children }) {
     )
   }
 
+  // Clear all products from cart
+  const clearCart = () => {
+    setCart([])
+  }
+
   const cartCount = cart.reduce(
     (total, item) => total + item.quantity,
     0
@@ -75,6 +80,7 @@ export function CartProvider({ children }) {
         addToCart,
         removeFromCart,
         updateQuantity,
+        clearCart,
         cartCount,
         cartTotal
       }}
