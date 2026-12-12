@@ -15,8 +15,15 @@ function Hero() {
           that make your everyday life better.
         </p>
 
-        <button className="shop-button">
-          Explore Products →
+        <button
+        className="shop-button"
+        onClick={() => {
+            document.getElementById('products')?.scrollIntoView({
+            behavior: 'smooth'
+            })
+        }}
+        >
+        Explore Products →
         </button>
       </div>
 

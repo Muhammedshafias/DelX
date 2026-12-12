@@ -1,53 +1,65 @@
 
-import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useShortlist } from '../context/ShortlistContext'
+import { useCart } from '../context/CartContext'
 
 function Navbar() {
-  const [showProfile, setShowProfile] = useState(false)
+  const { shortlist } = useShortlist()
+  const { cartCount } = useCart()
+
+  const scrollToSection = (event, sectionId) => {
+    if (window.location.pathname === '/') {
+      event.preventDefault()
+
+      document.getElementById(sectionId)?.scrollIntoView({
+        behavior: 'smooth'
+      })
+    }
+  }
 
   return (
     <nav className="navbar">
-
-      <div className="logo">
+      <Link to="/" className="logo">
         Del<span>X</span>
-      </div>
+      </Link>
 
       <div className="nav-links">
-        <a href="/">Home</a>
-        <a href="/#products">Products</a>
-        <a href="/#about">About</a>
+        <Link to="/">Home</Link>
+
+        <a
+          href="/#products"
+          onClick={(e) => scrollToSection(e, 'products')}
+        >
+          Products
+        </a>
+
+        <a
+          href="/#about"
+          onClick={(e) => scrollToSection(e, 'about')}
+        >
+          About
+        </a>
+
+        <Link to="/login">Login</Link>
       </div>
 
       <div className="nav-actions">
+        <Link to="/wishlist" className="cart">
+          ❤️ Wishlist ({shortlist.length})
+        </Link>
 
-        <div className="cart">
-          🛒 Cart
-        </div>
+        <Link to="/cart" className="cart">
+          🛒 Cart ({cartCount})
+        </Link>
 
-        <div className="profile-container">
-
-          <button
-            className="profile-button"
-            onClick={() => setShowProfile(!showProfile)}
-            aria-label="Open profile menu"
-            aria-expanded={showProfile}
-          >
-            <span>👤</span>
-          </button>
-
-          {showProfile && (
-            <div className="profile-dropdown">
-              <h3>Welcome to DelX</h3>
-
-              <a href="/#about">About DelX</a>
-              <a href="mailto:support@delx.com">Contact Information</a>
-              <a href="mailto:support@delx.com">Help & Support</a>
-            </div>
-          )}
-
-        </div>
-
+        <Link
+          to="/profile"
+          className="profile-button"
+          aria-label="My Account"
+        >
+          👤
+        </Link>
       </div>
-
     </nav>
   )
 }
