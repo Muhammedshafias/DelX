@@ -1,6 +1,14 @@
 # DelX – E-Commerce Product Discovery Application
 
-DelX is a responsive e-commerce product discovery application developed using React and the DummyJSON Products API. It allows users to explore products, search and filter items, view product details, and manage a shopping cart and wishlist.
+DelX is a responsive e-commerce product discovery application developed using **React** and the **DummyJSON Products API**. It allows users to explore products, search and filter items, view product details, and manage a shopping cart and wishlist.
+
+## Live Demo
+
+[Visit DelX – Live Website](https://del-pal179vbqb-del-x.vercel.app/)
+
+## GitHub Repository
+
+[View Source Code](https://github.com/Muhammedshafias/DelX)
 
 ## Features
 
@@ -27,17 +35,21 @@ DelX is a responsive e-commerce product discovery application developed using Re
 
 ## API Integration
 
-The application uses the DummyJSON Products API.
+The application uses the [DummyJSON Products API](https://dummyjson.com/products).
 
-API base URL: https://dummyjson.com/products
+**API Base URL:**
 
-Main endpoints:
+`https://dummyjson.com/products`
 
-- Get products: `/products?limit=0`
-- Search products: `/products/search?q={query}`
-- Get categories: `/products/category-list`
-- Get products by category: `/products/category/{category}`
-- Get product by ID: `/products/{id}`
+**Main endpoints:**
+
+| Purpose | Endpoint |
+|---|---|
+| Get products | `/products?limit=0` |
+| Search products | `/products/search?q={query}` |
+| Get categories | `/products/category-list` |
+| Get products by category | `/products/category/{category}` |
+| Get product by ID | `/products/{id}` |
 
 ## Installation and Setup
 
@@ -49,35 +61,35 @@ Main endpoints:
 
 ### Steps
 
-1. Clone the repository:
+**1. Clone the repository**
 
-   ```bash
-   git clone https://github.com/Muhammedshafias/DelX.git
-   ```
+```bash
+git clone https://github.com/Muhammedshafias/DelX.git
+```
 
-2. Navigate to the project directory:
+**2. Navigate to the project directory**
 
-   ```bash
-   cd DelX
-   ```
+```bash
+cd DelX
+```
 
-3. Install dependencies:
+**3. Install dependencies**
 
-   ```bash
-   npm install
-   ```
+```bash
+npm install
+```
 
-4. Start the development server:
+**4. Start the development server**
 
-   ```bash
-   npm run dev
-   ```
+```bash
+npm run dev
+```
 
-5. Open the local URL displayed in the terminal.
+**5. Open the local URL displayed in the terminal.**
 
 ### Production Build
 
-To create a production build:
+To create a production build, run:
 
 ```bash
 npm run build
@@ -105,10 +117,6 @@ This is a frontend demonstration project.
 - Checkout and payment options are demonstrations; no real payment is processed.
 - Order information is stored in browser LocalStorage.
 
-## Repository
-
-GitHub: https://github.com/Muhammedshafias/DelX
-
 ## Developer
 
-Developed as part of the Frontend Developer Internship assignment for Palqar Pvt. Ltd.
+Developed as part of the Frontend Developer Internship assignment for **Palqar Pvt. Ltd.**
