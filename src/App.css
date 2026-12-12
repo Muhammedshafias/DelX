@@ -5856,3 +5856,353 @@ a.profile-button {
   cursor: not-allowed;
   opacity: 0.5;
 }
+
+
+/* =====================================================
+   DELX UI/UX POLISH
+   Added styles - existing functionality and page styles
+   are preserved above this section.
+===================================================== */
+
+/* Global refinement */
+:root {
+  --shadow-soft: 0 4px 18px rgba(0, 0, 0, 0.045);
+  --shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.09);
+  --focus-ring: 0 0 0 3px rgba(199, 25, 37, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  background: #fafafa;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(199, 25, 37, 0.25);
+  outline-offset: 3px;
+}
+
+/* Navigation refinement */
+.navbar {
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid #eeeeee;
+  box-shadow: 0 3px 18px rgba(0, 0, 0, 0.035);
+}
+
+.nav-links a {
+  transition: color 0.2s ease;
+}
+
+.nav-actions .cart {
+  box-shadow: 0 4px 12px rgba(199, 25, 37, 0.12);
+}
+
+.profile-button {
+  cursor: pointer;
+}
+
+/* Homepage and hero refinement */
+.hero-section {
+  background:
+    radial-gradient(circle at 90% 15%, rgba(199, 25, 37, 0.07), transparent 28%),
+    linear-gradient(135deg, #f7f7f8 0%, #f1f1f3 100%);
+}
+
+.hero-image img {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09);
+}
+
+.shop-button {
+  box-shadow: 0 5px 14px rgba(199, 25, 37, 0.16);
+}
+
+#products h2 {
+  letter-spacing: -0.6px;
+}
+
+/* Product listing and cards */
+.product-grid {
+  align-items: stretch;
+}
+
+.product-card {
+  height: 100%;
+  border-color: #ededed;
+  box-shadow: var(--shadow-soft);
+}
+
+.product-card:hover {
+  border-color: #e5c1c4;
+  box-shadow: var(--shadow-hover);
+}
+
+.product-image-container {
+  background: #f7f7f8;
+}
+
+.product-image {
+  display: block;
+}
+
+.product-info h3 {
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.product-info .description {
+  color: #737373;
+}
+
+.product-discount-badge {
+  box-shadow: 0 3px 9px rgba(199, 25, 37, 0.16);
+}
+
+.product-heart {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+.product-card-actions {
+  display: flex;
+  gap: 9px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.product-card-actions button {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 8px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.product-info .add-cart-button {
+  margin-top: 0;
+  border-radius: 9px;
+}
+
+.buy-now-button {
+  background: var(--primary);
+  color: #ffffff;
+  border: 1px solid var(--primary);
+  border-radius: 9px;
+  font-weight: 700;
+}
+
+.buy-now-button:hover:not(:disabled) {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 13px rgba(199, 25, 37, 0.17);
+}
+
+.product-card-actions button:disabled,
+.buy-now-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Search and filter controls */
+.product-controls {
+  box-shadow: var(--shadow-soft);
+}
+
+.product-search,
+.product-filter {
+  min-height: 46px;
+  border-radius: 9px;
+}
+
+.clear-filter-button {
+  border-radius: 9px;
+  font-weight: 700;
+}
+
+/* Product details */
+.details-container {
+  box-shadow: var(--shadow-soft);
+}
+
+.main-product-image {
+  background: linear-gradient(145deg, #f8f8f9, #f1f1f3);
+}
+
+.thumbnail-button {
+  cursor: pointer;
+}
+
+.additional-details {
+  border: 1px solid #eeeeee;
+}
+
+.review-card {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.025);
+}
+
+/* Cart and checkout */
+.cart-item,
+.cart-summary,
+.checkout-section,
+.checkout-summary {
+  box-shadow: var(--shadow-soft);
+}
+
+.cart-item,
+.checkout-product {
+  min-width: 0;
+}
+
+.quantity-control button {
+  cursor: pointer;
+}
+
+.quantity-control button:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: #fff7f7;
+}
+
+.checkout-field input,
+.checkout-field textarea,
+.login-field input {
+  min-height: 46px;
+  border-radius: 9px;
+}
+
+.payment-option {
+  min-height: 68px;
+}
+
+.place-order-button,
+.checkout-button {
+  min-height: 48px;
+  border-radius: 9px;
+  box-shadow: 0 4px 12px rgba(199, 25, 37, 0.12);
+}
+
+.place-order-button:hover,
+.checkout-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(199, 25, 37, 0.18);
+}
+
+/* Account and login cards */
+.profile-card,
+.account-section,
+.login-card {
+  box-shadow: var(--shadow-soft);
+}
+
+.account-stat {
+  border: 1px solid #eeeeee;
+}
+
+.login-card {
+  border-radius: 18px;
+}
+
+/* Consistent empty states */
+.empty-cart,
+.empty-wishlist,
+.empty-products,
+.account-empty {
+  border-color: #eeeeee;
+}
+
+/* Responsive refinements */
+@media (max-width: 768px) {
+  .hero-section {
+    border-radius: 16px;
+  }
+
+  .product-grid {
+    gap: 18px;
+  }
+
+  .details-container {
+    gap: 25px;
+  }
+
+  .cart-layout,
+  .checkout-layout {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 550px) {
+  .hero-section {
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+
+  .product-grid {
+    gap: 16px;
+  }
+
+  .product-card-actions {
+    gap: 7px;
+  }
+
+  .product-card-actions button {
+    padding: 10px 5px;
+    font-size: 12px;
+  }
+
+  .cart-item {
+    align-items: flex-start;
+  }
+
+  .checkout-section,
+  .checkout-summary {
+    border-radius: 12px;
+  }
+}
+
+/* Motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
