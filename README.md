@@ -4,7 +4,7 @@ DelX is a responsive e-commerce product discovery application developed using **
 
 ## Live Demo
 
-**Live Website:** https://del-pal179vbqb-del-x.vercel.app/
+**Live Website:** https://del-2r0oh92kj-del-x.vercel.app/
 
 ## GitHub Repository
 
